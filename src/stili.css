@@ -1,0 +1,81 @@
+/*------ base------ */
+body {
+  background-color: #121212;
+  color: #fff;
+}
+
+.titolo-pagina {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+.marchio {
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.marchio:hover {
+  color: #1db954;
+}
+
+/*------ barra laterale (sopra i 936px)------ */
+.barra-laterale {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 240px;
+  padding: 24px 16px;
+  background-color: #000;
+  overflow-y: auto;
+}
+
+.barra-laterale .nav-link,
+.barra-mobile .nav-link {
+  color: #b3b3b3;
+}
+
+/* il link della pagina in cui siamo */
+.barra-laterale .nav-link.active,
+.barra-mobile .nav-link.active,
+.barra-laterale .nav-link:hover,
+.barra-mobile .nav-link:hover {
+  color: #fff;
+}
+
+/*------ barra in alto (sotto i 936px): di base nascosta------ */
+.barra-mobile {
+  display: none;
+  padding: 12px 16px;
+  background-color: #000;
+}
+
+/*------ contenuto------ */
+.contenuto {
+  margin-left: 240px;
+  min-height: 100vh;
+  padding: 32px 40px 120px;
+  background: linear-gradient(180deg, #1f3a5f 0%, #121212 45%);
+}
+
+/*------ responsive------ */
+@media (max-width: 935px) {
+  .barra-laterale {
+    display: none;
+  }
+
+  .barra-mobile {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .contenuto {
+    margin-left: 0;
+    padding: 24px 16px 120px;
+  }
+}

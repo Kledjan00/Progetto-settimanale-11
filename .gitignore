@@ -1,0 +1,7 @@
+node_modules
+dist
+*.local
+*.log
+
+# chiavi API, così altri non le rubano su git aha
+.env
