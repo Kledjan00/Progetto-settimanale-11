@@ -1,5 +1,6 @@
 // il proxy di Epicode che punta all'API di Deezer
-const URL_DEEZER = 'https://striveschool-api.herokuapp.com/api/deezer/search'
+export const URL_BASE = 'https://striveschool-api.herokuapp.com/api/deezer'
+const URL_DEEZER = `${URL_BASE}/search`
 
 // indirizzo per cercare brani o artisti
 export const urlRicerca = (testo) => `${URL_DEEZER}?q=${encodeURIComponent(testo)}`

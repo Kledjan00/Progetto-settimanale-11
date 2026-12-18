@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { formattaDurata } from '../utili'
 import BottoneCuore from './BottoneCuore'
 import BottoneRiproduci from './BottoneRiproduci'
@@ -15,7 +16,12 @@ const SchedaBrano = ({ brano, brani }) => (
       <BottoneRiproduci brano={brano} brani={brani} />
     </div>
     <p className="titolo-brano">{brano.title}</p>
-    <p className="info-brano">{brano.artist.name}</p>
+    <p className="info-brano">
+      {/* il nome dell'artista porta alla sua pagina */}
+      <Link to={`/artista/${encodeURIComponent(brano.artist.name)}`} className="link-artista">
+        {brano.artist.name}
+      </Link>
+    </p>
     <p className="info-brano">{brano.album.title}</p>
     {/* la durata a sinistra e il cuore a destra */}
     <div className="riga-brano">

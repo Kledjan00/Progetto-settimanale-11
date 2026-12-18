@@ -34,7 +34,7 @@ const BottoneRiproduci = ({ brano, brani }) => {
       onClick={clic}
       aria-label={suona ? 'Metti in pausa' : `Riproduci ${brano.title}`}
     >
-      {suona ? <FaPause /> : <FaPlay />}
+      {suona ? <FaPause /> : <FaPlay className="icona-play" />}
     </button>
   )
 }

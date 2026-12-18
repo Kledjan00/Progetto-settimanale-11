@@ -19,3 +19,23 @@ export const salvaStato = (stato) => {
     // se è pieno il sito funziona lo stesso, solo senza salvataggio
   }
 }
+
+// il tema ha una chiave tutta sua, così non si mescola con preferiti e recenti
+const CHIAVE_TEMA = 'spotify-tema'
+
+// torna 'chiaro' solo se è stato scelto, altrimenti 'scuro'
+export const caricaTema = () => {
+  try {
+    return localStorage.getItem(CHIAVE_TEMA) === 'chiaro' ? 'chiaro' : 'scuro'
+  } catch {
+    return 'scuro'
+  }
+}
+
+export const salvaTema = (tema) => {
+  try {
+    localStorage.setItem(CHIAVE_TEMA, tema)
+  } catch {
+    // senza salvataggio il tema torna quello scuro alla prossima visita
+  }
+}

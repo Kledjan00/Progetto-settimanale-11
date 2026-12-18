@@ -1,5 +1,6 @@
 import { configureStore } from '@reduxjs/toolkit'
 import { caricaStato, salvaStato } from '../memoria'
+import { apiDeezer } from './apiDeezer'
 import homeReducer from './homeSlice'
 import playerReducer from './playerSlice'
 import preferitiReducer from './preferitiSlice'
@@ -16,7 +17,11 @@ export const store = configureStore({
     preferiti: preferitiReducer,
     recenti: recentiReducer,
     player: playerReducer,
+    // la fetta dove RTK Query tiene i suoi dati
+    [apiDeezer.reducerPath]: apiDeezer.reducer,
   },
+  // il middleware di RTK Query fa partire le richieste e gestisce la cache
+  middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(apiDeezer.middleware),
   // si parte dai preferiti e dai recenti salvati, se ci sono
   preloadedState: {
     preferiti: {

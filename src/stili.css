@@ -1,7 +1,33 @@
+/*------ colori dei due temi------ */
+:root,
+[data-bs-theme='dark'] {
+  --sfondo: #121212;
+  --testo: #fff;
+  --testo-spento: #b3b3b3;
+  --barra: #000;
+  --sfumatura: #1f3a5f;
+  --scheda: rgba(255, 255, 255, 0.06);
+  --scheda-hover: rgba(255, 255, 255, 0.12);
+  --player: #181818;
+  --bordo: #282828;
+}
+
+[data-bs-theme='light'] {
+  --sfondo: #fff;
+  --testo: #121212;
+  --testo-spento: #5f6368;
+  --barra: #f1f3f5;
+  --sfumatura: #cfe2ff;
+  --scheda: rgba(0, 0, 0, 0.05);
+  --scheda-hover: rgba(0, 0, 0, 0.1);
+  --player: #f8f9fa;
+  --bordo: #dee2e6;
+}
+
 /*------ base------ */
 body {
-  background-color: #121212;
-  color: #fff;
+  background-color: var(--sfondo);
+  color: var(--testo);
 }
 
 .titolo-pagina {
@@ -11,7 +37,7 @@ body {
 }
 
 .marchio {
-  color: #fff;
+  color: var(--testo);
   font-size: 1.4rem;
   font-weight: 700;
   text-decoration: none;
@@ -29,13 +55,13 @@ body {
   bottom: 0;
   width: 240px;
   padding: 24px 16px;
-  background-color: #000;
+  background-color: var(--barra);
   overflow-y: auto;
 }
 
 .barra-laterale .nav-link,
 .barra-mobile .nav-link {
-  color: #b3b3b3;
+  color: var(--testo-spento);
 }
 
 /* il link della pagina in cui siamo */
@@ -43,14 +69,14 @@ body {
 .barra-mobile .nav-link.active,
 .barra-laterale .nav-link:hover,
 .barra-mobile .nav-link:hover {
-  color: #fff;
+  color: var(--testo);
 }
 
 /*------ barra in alto (sotto i 936px): di base nascosta------ */
 .barra-mobile {
   display: none;
   padding: 12px 16px;
-  background-color: #000;
+  background-color: var(--barra);
 }
 
 /*------ contenuto------ */
@@ -58,7 +84,7 @@ body {
   margin-left: 240px;
   min-height: 100vh;
   padding: 32px 40px 120px;
-  background: linear-gradient(180deg, #1f3a5f 0%, #121212 45%);
+  background: linear-gradient(180deg, var(--sfumatura) 0%, var(--sfondo) 45%);
 }
 
 /*------ responsive------ */
@@ -90,11 +116,11 @@ body {
 .scheda-brano {
   padding: 12px;
   border-radius: 8px;
-  background-color: rgba(255, 255, 255, 0.06);
+  background-color: var(--scheda);
 }
 
 .scheda-brano:hover {
-  background-color: rgba(255, 255, 255, 0.12);
+  background-color: var(--scheda-hover);
 }
 
 .copertina {
@@ -112,7 +138,7 @@ body {
 
 .info-brano {
   font-size: 0.85rem;
-  color: #b3b3b3;
+  color: var(--testo-spento);
   margin-bottom: 2px;
 }
 
@@ -127,13 +153,13 @@ body {
 .bottone-cuore {
   border: none;
   background: none;
-  color: #b3b3b3;
+  color: var(--testo-spento);
   font-size: 1.2rem;
   padding: 0;
 }
 
 .bottone-cuore:hover {
-  color: #fff;
+  color: var(--testo);
 }
 
 .bottone-cuore.piace {
@@ -168,8 +194,12 @@ body {
   position: absolute;
   right: 8px;
   bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 40px;
   height: 40px;
+  padding: 0;
   border: none;
   border-radius: 50%;
   background-color: #1db954;
@@ -191,8 +221,8 @@ body {
   justify-content: space-between;
   gap: 16px;
   padding: 12px 24px;
-  background-color: #181818;
-  border-top: 1px solid #282828;
+  background-color: var(--player);
+  border-top: 1px solid var(--bordo);
 }
 
 .player-brano {
@@ -222,7 +252,7 @@ body {
 .tasto-player {
   border: none;
   background: none;
-  color: #b3b3b3;
+  color: var(--testo-spento);
   font-size: 1rem;
 }
 
@@ -236,11 +266,15 @@ body {
 }
 
 .tasto-grande {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 40px;
   height: 40px;
+  padding: 0;
   border-radius: 50%;
-  background-color: #fff;
-  color: #000;
+  background-color: var(--testo);
+  color: var(--sfondo);
 }
 
 .tasto-grande:hover:not(:disabled) {
@@ -277,5 +311,62 @@ body {
 
   .player-tempo {
     display: none;
+  }
+}
+
+.icona-play {
+  transform: translateX(2px);
+}
+
+/*------ tasto del tema------ */
+.bottone-tema {
+  margin-top: 16px;
+  border: none;
+  background: none;
+  color: var(--testo-spento);
+}
+
+.bottone-tema:hover {
+  color: var(--testo);
+}
+
+.barra-mobile .bottone-tema {
+  margin-top: 0;
+}
+
+/*------ pagina artista------ */
+.testata-artista {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 2rem;
+}
+
+.foto-artista {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.link-artista {
+  color: inherit;
+  text-decoration: none;
+}
+
+.link-artista:hover {
+  color: var(--testo);
+  text-decoration: underline;
+}
+
+@media (max-width: 935px) {
+  .testata-artista {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .foto-artista {
+    width: 120px;
+    height: 120px;
   }
 }

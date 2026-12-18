@@ -91,7 +91,7 @@ const Player = () => {
             onClick={() => dispatch(inRiproduzione ? pausa() : riprendi())}
             aria-label={inRiproduzione ? 'Pausa' : 'Play'}
           >
-            {inRiproduzione ? <FaPause /> : <FaPlay />}
+            {inRiproduzione ? <FaPause /> : <FaPlay className="icona-play" />}
           </button>
           <button
             type="button"

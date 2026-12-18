@@ -1,5 +1,6 @@
 import { FaSpotify } from 'react-icons/fa'
 import { Link } from 'react-router'
+import BottoneTema from './BottoneTema'
 import CampoRicerca from './CampoRicerca'
 import Navigazione from './Navigazione'
 
@@ -11,6 +12,7 @@ const BarraMobile = () => (
     </Link>
     <Navigazione />
     <CampoRicerca />
+    <BottoneTema />
   </header>
 )
 

@@ -39,7 +39,7 @@ const Preferiti = () => {
               <Button variant="success" size="sm" onClick={riproduciTutti}>
                 <FaPlay /> Riproduci tutti
               </Button>
-              <Button variant="outline-light" size="sm" onClick={() => dispatch(svuotaPreferiti())}>
+              <Button variant="outline-secondary" size="sm" onClick={() => dispatch(svuotaPreferiti())}>
                 Svuota
               </Button>
             </div>
