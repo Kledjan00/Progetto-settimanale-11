@@ -6,7 +6,7 @@ const ListaBrani = ({ brani }) => (
   <Row xs={2} md={3} xl={4} className="g-4">
     {brani.map((brano) => (
       <Col key={brano.id}>
-        <SchedaBrano brano={brano} />
+        <SchedaBrano brano={brano} brani={brani} />
       </Col>
     ))}
   </Row>

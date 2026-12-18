@@ -158,3 +158,124 @@ body {
 .selezione-ordine {
   width: auto;
 }
+
+/*------ player e tasto play------ */
+.contenitore-copertina {
+  position: relative;
+}
+
+.bottone-play {
+  position: absolute;
+  right: 8px;
+  bottom: 18px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background-color: #1db954;
+  color: #000;
+}
+
+.bottone-play:hover {
+  background-color: #1ed760;
+}
+
+.player {
+  position: fixed;
+  bottom: 0;
+  left: 240px;
+  right: 0;
+  z-index: 1030;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 24px;
+  background-color: #181818;
+  border-top: 1px solid #282828;
+}
+
+.player-brano {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 30%;
+}
+
+.player-copertina {
+  width: 52px;
+  height: 52px;
+  border-radius: 4px;
+}
+
+.player-comandi {
+  flex: 1;
+}
+
+.player-tasti {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.tasto-player {
+  border: none;
+  background: none;
+  color: #b3b3b3;
+  font-size: 1rem;
+}
+
+.tasto-player:hover:not(:disabled),
+.tasto-player.attivo {
+  color: #1db954;
+}
+
+.tasto-player:disabled {
+  opacity: 0.4;
+}
+
+.tasto-grande {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #fff;
+  color: #000;
+}
+
+.tasto-grande:hover:not(:disabled) {
+  color: #000;
+  background-color: #1db954;
+}
+
+.player-tempo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.barra-progresso {
+  flex: 1;
+  height: 4px;
+}
+
+@media (max-width: 935px) {
+  .player {
+    left: 0;
+    padding: 8px 12px;
+  }
+
+  .player-brano {
+    width: auto;
+    flex: 1;
+  }
+
+  .player-comandi {
+    flex: 0 0 auto;
+  }
+
+  .player-tempo {
+    display: none;
+  }
+}

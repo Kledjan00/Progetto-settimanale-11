@@ -8,6 +8,7 @@ import { caricaHome } from '../redux/homeSlice'
 const Home = () => {
   const dispatch = useDispatch()
   const { sezioni, caricamento, errore } = useSelector((state) => state.home)
+  const recenti = useSelector((state) => state.recenti.contenuto)
 
   useEffect(() => {
     const richiesta = dispatch(caricaHome())
@@ -17,6 +18,14 @@ const Home = () => {
 
   return (
     <>
+      {/* i brani già ascoltati */}
+      {recenti.length > 0 && (
+        <section className="mb-5">
+          <h2 className="titolo-sezione">Ascoltati di recente</h2>
+          <ListaBrani brani={recenti} />
+        </section>
+      )}
+
       {caricamento && sezioni.length === 0 && <Caricamento />}
       {errore && <Alert variant="danger">Non riesco a caricare i brani: {errore}</Alert>}
 

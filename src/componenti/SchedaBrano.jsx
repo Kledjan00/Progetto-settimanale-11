@@ -1,14 +1,19 @@
 import { formattaDurata } from '../utili'
 import BottoneCuore from './BottoneCuore'
+import BottoneRiproduci from './BottoneRiproduci'
 
 // la scheda di un brano: copertina, titolo, artista e album
-const SchedaBrano = ({ brano }) => (
+// "brani" è l'elenco in cui si trova, serve al player per fare la coda
+const SchedaBrano = ({ brano, brani }) => (
   <article className="scheda-brano">
-    <img
-      src={brano.album.cover_medium}
-      alt={`Copertina di ${brano.album.title}`}
-      className="copertina"
-    />
+    <div className="contenitore-copertina">
+      <img
+        src={brano.album.cover_medium}
+        alt={`Copertina di ${brano.album.title}`}
+        className="copertina"
+      />
+      <BottoneRiproduci brano={brano} brani={brani} />
+    </div>
     <p className="titolo-brano">{brano.title}</p>
     <p className="info-brano">{brano.artist.name}</p>
     <p className="info-brano">{brano.album.title}</p>

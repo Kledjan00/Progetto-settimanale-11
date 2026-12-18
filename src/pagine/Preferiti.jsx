@@ -1,7 +1,9 @@
 import { Button } from 'react-bootstrap'
+import { FaPlay } from 'react-icons/fa'
 import { Link } from 'react-router'
 import { useDispatch, useSelector } from 'react-redux'
 import ListaBrani from '../componenti/ListaBrani'
+import { riproduci } from '../redux/playerSlice'
 import { svuotaPreferiti } from '../redux/preferitiSlice'
 import { durataTotale } from '../utili'
 
@@ -9,6 +11,14 @@ import { durataTotale } from '../utili'
 const Preferiti = () => {
   const dispatch = useDispatch()
   const preferiti = useSelector((state) => state.preferiti.contenuto)
+
+  // la coda sono tutti i preferiti che hanno l'anteprima, si parte dal primo
+  const riproduciTutti = () => {
+    const riproducibili = preferiti.filter((brano) => brano.preview)
+    if (riproducibili.length > 0) {
+      dispatch(riproduci({ coda: riproducibili, indice: 0 }))
+    }
+  }
 
   return (
     <>
@@ -25,9 +35,14 @@ const Preferiti = () => {
               {preferiti.length} {preferiti.length === 1 ? 'brano' : 'brani'} ·{' '}
               {durataTotale(preferiti)}
             </p>
-            <Button variant="outline-light" size="sm" onClick={() => dispatch(svuotaPreferiti())}>
-              Svuota
-            </Button>
+            <div className="d-flex gap-2">
+              <Button variant="success" size="sm" onClick={riproduciTutti}>
+                <FaPlay /> Riproduci tutti
+              </Button>
+              <Button variant="outline-light" size="sm" onClick={() => dispatch(svuotaPreferiti())}>
+                Svuota
+              </Button>
+            </div>
           </div>
           <ListaBrani brani={preferiti} />
         </>
