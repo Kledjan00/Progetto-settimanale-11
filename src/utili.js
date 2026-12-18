@@ -25,3 +25,16 @@ export const durataTotale = (brani) => {
   const minuti = Math.floor((secondi % 3600) / 60)
   return ore > 0 ? `${ore} h ${minuti} min` : `${minuti} min`
 }
+
+// ordina i brani per titolo o durata
+export const ordinaBrani = (brani, criterio) => {
+  // sort cambia l'array
+  const copia = [...brani]
+  if (criterio === 'titolo') {
+    copia.sort((a, b) => a.title.localeCompare(b.title))
+  }
+  if (criterio === 'durata') {
+    copia.sort((a, b) => a.duration - b.duration)
+  }
+  return copia
+}

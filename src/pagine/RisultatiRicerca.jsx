@@ -1,15 +1,20 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Alert } from 'react-bootstrap'
 import { useDispatch, useSelector } from 'react-redux'
 import { useSearchParams } from 'react-router'
 import Caricamento from '../componenti/Caricamento'
 import ListaBrani from '../componenti/ListaBrani'
+import Ordinamento from '../componenti/Ordinamento'
 import { cercaBrani } from '../redux/ricercaSlice'
+import { ordinaBrani } from '../utili'
 
 const RisultatiRicerca = () => {
   // il testo cercato sta nell'indirizzo
   const [parametri] = useSearchParams()
   const cercato = parametri.get('q') ?? ''
+
+  // come ordinare i risultati: rilevanza, titolo o durata
+  const [ordine, setOrdine] = useState('rilevanza')
 
   const dispatch = useDispatch()
   const { brani, testo, caricamento, errore } = useSelector((state) => state.ricerca)
@@ -35,7 +40,12 @@ const RisultatiRicerca = () => {
       {cercato.length >= 3 && !inCorso && !errore && brani.length === 0 && (
         <p>Nessun brano trovato.</p>
       )}
-      {cercato.length >= 3 && !inCorso && <ListaBrani brani={brani} />}
+      {cercato.length >= 3 && !inCorso && brani.length > 0 && (
+        <>
+          <Ordinamento valore={ordine} cambia={setOrdine} />
+          <ListaBrani brani={ordinaBrani(brani, ordine)} />
+        </>
+      )}
     </>
   )
 }
